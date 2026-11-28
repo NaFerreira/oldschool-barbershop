@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import drink from '../assets/images/image (2).jpeg';
+import beer from '../assets/images/image (6).jpeg';
+import { whatsappUrl } from '../data/site';
+---
+
+<section
+  id="beer-festival"
+  class="relative overflow-hidden border-y border-white/10 bg-ink-soft py-20 sm:py-28"
+>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div
+    class="relative mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16"
+  >
+    <div>
+      <p class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.35em] text-signal">
+        <span class="h-px w-8 bg-signal" aria-hidden="true"></span>
+        O evento da casa
+      </p>
+
+      <h2 class="display mt-5 text-6xl sm:text-7xl lg:text-8xl">
+        Beer<br /><span class="text-signal">Festival</span>
+      </h2>
+
+      <p class="mt-8 max-w-lg text-base leading-relaxed text-paper/70 sm:text-lg">
+        Desse encontro entre a navalha afiada, o rock and roll e o gelo da cerveja nasce o Beer
+        Festival, evento promovido pela própria OldSchool.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-2">
+        {
+          ['Cerveja', 'Rock', 'OldSchool'].map((tag) => (
+            <span
+              class="border border-white/15 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50"
+            >
+              {tag}
+            </span>
+          ))
+        }
+      </div>
+
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-10 inline-flex items-center gap-3 border border-signal px-7 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-signal transition-colors hover:bg-signal hover:text-ink"
+      >
+        Agende seu horário
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="h-4 w-4"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+      <Image
+        src={drink}
+        alt="Drinque com café e bebida servido na OldSchool Barbershop"
+        width={Math.min(1000, drink.width)}
+        quality={80}
+        class="photo-monochrome aspect-[4/5] w-full object-cover"
+      />
+      <Image
+        src={beer}
+        alt="Garrafa de cerveja gelada em primeiro plano na barbearia"
+        width={Math.min(1000, beer.width)}
+        quality={80}
+        class="photo-monochrome mt-8 aspect-[4/5] w-full object-cover"
+      />
+    </div>
+  </div>
+</section>

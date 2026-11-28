@@ -1,0 +1,38 @@
+---
+import { Font } from 'astro:assets';
+import '../style/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'OldSchool Barbershop | By Daniel Freitas',
+  description = 'Barbearia old school em Barretos: cortes com navalha, rock and roll, cerveja gelada, sinuca e fliperama. Agende seu horário com Daniel Freitas.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <Font cssVariable="--font-anton" preload />
+    <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-space-mono" />
+  </head>
+  <body class="bg-ink text-paper antialiased">
+    <slot />
+  </body>
+</html>

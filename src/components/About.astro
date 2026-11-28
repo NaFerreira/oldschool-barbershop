@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/images/image (4).jpeg';
+---
+
+<section
+  id="sobre"
+  class="relative overflow-hidden border-t border-white/10 bg-ink py-20 sm:py-28 lg:py-36"
+>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-20">
+    <div class="relative mx-auto w-full max-w-md order-1 lg:order-2 lg:max-w-none">
+      <div
+        class="absolute inset-0 translate-x-3 translate-y-3 border border-signal/40"
+        aria-hidden="true"
+      ></div>
+      <Image
+        src={portrait}
+        alt="Daniel Freitas segurando tesoura e pente na OldSchool Barbershop"
+        width={1000}
+        quality={80}
+        class="photo-monochrome relative aspect-[4/5] w-full object-cover"
+      />
+    </div>
+
+    <div class="order-2 lg:order-1">
+      <p class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.35em] text-signal">
+        <span class="h-px w-8 bg-signal" aria-hidden="true"></span>
+        Quem é Daniel
+      </p>
+
+      <h2 class="display mt-5 text-5xl sm:text-6xl lg:text-7xl">
+        O barbeiro<br /><span class="text-signal">de verdade.</span>
+      </h2>
+
+      <div class="mt-8 space-y-5 text-base leading-relaxed text-paper/70 sm:text-lg">
+        <p>
+          Daniel Freitas, 48 anos, é o barbeiro por trás da OldSchool Barbershop. Simpático e cheio
+          de energia, ele é fã de rock and roll, carros antigos e Star Wars —
+          paixões que acabaram virando parte da decoração do salão.
+        </p>
+        <p>
+          Um excelente barbeiro, Daniel trata cada corte com o mesmo capricho de quem cuida de um
+          carro antigo.
+        </p>
+        <p>
+          No ambiente climatizado, o cliente encontra uma cervejeira com bebidas de diversas marcas
+          e um segundo espaço com mesa de sinuca e fliperama Arcade.
+        </p>
+        <p>
+          Desse encontro entre a navalha afiada, o rock and roll e o gelo da cerveja nasce o Beer
+          Festival, evento promovido pela própria OldSchool.
+        </p>
+      </div>
+
+      <p
+        class="mt-8 border-l-2 border-signal pl-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-paper/40"
+      >
+        Rock and roll · Carros antigos · Star Wars<br />Barretos — São Paulo
+      </p>
+    </div>
+  </div>
+</section>

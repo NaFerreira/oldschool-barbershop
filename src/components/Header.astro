@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/oldschool_logo.jpeg';
+import { whatsappUrl } from '../data/site';
+
+const links = [
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#estrutura', label: 'Estrutura' },
+  { href: '#galeria', label: 'Galeria' },
+  { href: '#contato', label: 'Contato' },
+];
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/85 backdrop-blur-md"
+>
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+    <a href="#inicio" class="flex items-center gap-3" aria-label="OldSchool Barbershop — início">
+      <Image
+        src={logo}
+        alt="Logotipo da OldSchool Barbershop"
+        width={52}
+        height={52}
+        class="rounded-full"
+      />
+      <span class="hidden font-display text-lg uppercase leading-none tracking-wide sm:block">
+        OldSchool<br /><span class="text-signal">Barber Shop</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/70 transition-colors hover:text-signal"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden bg-signal px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-paper sm:inline-flex"
+      >
+        Agendar
+      </a>
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="flex h-11 w-11 flex-col items-center justify-center gap-1.5 border border-white/15 md:hidden"
+      >
+        <span class="block h-px w-5 bg-paper"></span>
+        <span class="block h-px w-5 bg-paper"></span>
+        <span class="block h-px w-5 bg-paper"></span>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    class="hidden border-t border-white/10 bg-ink md:hidden"
+    aria-label="Navegação mobile"
+  >
+    <div class="flex flex-col px-6 py-5">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="border-b border-white/10 py-4 font-mono text-xs uppercase tracking-[0.2em] text-paper/80 last:border-0"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 bg-signal px-5 py-4 text-center font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink"
+      >
+        Agendar no WhatsApp
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+  });
+
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.setAttribute('aria-label', 'Abrir menu');
+    });
+  });
+</script>

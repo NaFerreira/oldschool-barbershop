@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import cuttingScissors from '../assets/images/image (1).jpeg';
+import drink from '../assets/images/image (2).jpeg';
+import cuttingComb from '../assets/images/image (3).jpeg';
+import barbershop from '../assets/images/image (5).jpeg';
+import beer from '../assets/images/image (6).jpeg';
+
+const photos = [
+  { image: cuttingScissors, alt: 'Daniel Freitas cortando o cabelo de um cliente com tesoura', label: 'Navalha & tesoura' },
+  { image: cuttingComb, alt: 'Daniel Freitas finalizando o corte com pente e tesoura', label: 'O acabamento' },
+  { image: barbershop, alt: 'Daniel Freitas atendendo um cliente na cadeira da barbearia', label: 'Na cadeira' },
+  { image: drink, alt: 'Drinque com café e bebida sobre o balcão da barbearia', label: 'Gelada' },
+  { image: beer, alt: 'Garrafa de cerveja em primeiro plano com atendimento ao fundo', label: 'Papo & cerveja' },
+];
+---
+
+<section id="galeria" class="relative border-t border-white/10 bg-ink py-20 sm:py-28 lg:py-32">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.35em] text-signal">
+          <span class="h-px w-8 bg-signal" aria-hidden="true"></span>
+          Galeria
+        </p>
+        <h2 class="display mt-5 text-5xl sm:text-6xl lg:text-7xl">
+          O salão<br /><span class="text-signal">em preto & branco.</span>
+        </h2>
+      </div>
+      <p class="max-w-sm font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-paper/40">
+        Passe o mouse (ou toque) para ver a cor original.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-4 lg:grid-cols-4">
+      {
+        photos.map((photo, index) => (
+          <figure
+            class:list={[
+              'group relative overflow-hidden border border-white/10',
+              index === 0 && 'col-span-2 aspect-[4/5] lg:row-span-2 lg:aspect-auto lg:h-full',
+              index !== 0 && 'aspect-[4/5]',
+            ]}
+          >
+            <Image
+              src={photo.image}
+              alt={photo.alt}
+              width={Math.min(1000, photo.image.width)}
+              quality={80}
+              class="photo-monochrome h-full w-full object-cover"
+            />
+            <figcaption
+              class="absolute bottom-0 left-0 bg-ink/85 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-paper/70 backdrop-blur-sm"
+            >
+              <span class="text-signal">{String(index + 1).padStart(2, '0')}</span> · {photo.label}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
