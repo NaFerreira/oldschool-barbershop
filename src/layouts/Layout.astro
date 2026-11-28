@@ -24,8 +24,8 @@ const {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href={new URL('favicon.ico', Astro.url)} sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={new URL('favicon.svg', Astro.url)} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <Font cssVariable="--font-anton" preload />

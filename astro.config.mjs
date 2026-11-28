@@ -6,6 +6,8 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://NaFerreira.github.io',
+  base: '/oldschool-barbershop',
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
