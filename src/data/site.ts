@@ -3,7 +3,7 @@ export const whatsappDisplay = '(17) 98121-2180';
 export const whatsappMessage = 'Olá Daniel! Gostaria de agendar um horário.';
 export const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 export const whatsappDrinksUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Olá Daniel! Queria saber mais sobre os drinks da casa.')}`;
-export const whatsappPoolUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Olá Daniel! Queria saber sobre a sinuca e o fliperama.')}`;
+export const whatsappPoolUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Olá Daniel! Queria saber sobre o bilhar e o fliperama.')}`;
 
 export const instagramHandle = '@danielfreitasbarber13';
 export const instagramUrl = 'https://www.instagram.com/danielfreitasbarber13/';
