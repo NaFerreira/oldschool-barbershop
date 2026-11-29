@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import pool from '../assets/images/sinuca.jpeg';
+import { whatsappPoolUrl } from '../data/site';
+
+const highlights = [
+  {
+    title: 'Sinuca',
+    text: 'Mesa de sinuca no segundo ambiente, para o jogo render depois do corte.',
+  },
+  {
+    title: 'Fliperama',
+    text: 'Arcade com clássicos para desafiar o amigo enquanto a barba é aparada.',
+  },
+  {
+    title: 'Pôsteres & rock',
+    text: 'Pôsteres de rock e peças da casa dividindo a parede do segundo ambiente.',
+  },
+];
+---
+
+<section id="sinuca" class="relative overflow-hidden border-t border-white/10 bg-ink py-20 sm:py-28 lg:py-32">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
+      <div>
+        <p class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.35em] text-signal">
+          <span class="h-px w-8 bg-signal" aria-hidden="true"></span>
+          Segundo ambiente
+        </p>
+
+        <h2 class="display mt-5 text-5xl sm:text-6xl lg:text-7xl">
+          Sinuca, arcade<br /><span class="text-signal">e boa conversa.</span>
+        </h2>
+
+        <div class="mt-6 space-y-4 text-base leading-relaxed text-paper/60 sm:text-lg">
+          <p>
+            O corte termina, mas o papo continua. No segundo ambiente, a mesa de sinuca e o
+            fliperama Arcade dividem espaço com os pôsteres de rock.
+          </p>
+          <p class="text-paper/50">
+            É o mesmo clima old school da casa: cerveja gelada, música boa e uma partida para
+            fechar a tarde.
+          </p>
+        </div>
+
+        <ul class="mt-8 grid gap-3 sm:grid-cols-3">
+          {
+            highlights.map((item) => (
+              <li class="border border-white/10 bg-ink-soft p-4">
+                <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-signal">
+                  {item.title}
+                </p>
+                <p class="mt-2 text-xs leading-relaxed text-paper/50">{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <a
+          href={whatsappPoolUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group mt-10 inline-flex items-center gap-3 border border-signal px-7 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-signal transition-colors hover:bg-signal hover:text-ink"
+        >
+          Bora jogar uma
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="h-4 w-4 transition-transform group-hover:translate-x-1"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+      </div>
+
+      <figure class="relative">
+        <div
+          class="absolute inset-0 translate-x-3 translate-y-3 border border-signal/30"
+          aria-hidden="true"
+        ></div>
+        <button
+          type="button"
+          data-lightbox
+          aria-haspopup="dialog"
+          aria-label="Ampliar a foto da sala de jogos da OldSchool Barbershop"
+          class="group relative block w-full cursor-zoom-in"
+        >
+          <Image
+            src={pool}
+            alt="Sala de jogos da OldSchool Barbershop com mesa de sinuca e fliperama"
+            width={1400}
+            quality={80}
+            class="aspect-[16/10] w-full border border-white/10 object-cover"
+          />
+        </button>
+        <figcaption
+          class="mt-4 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.2em] text-paper/35"
+        >
+          <span class="h-px w-6 bg-signal" aria-hidden="true"></span>
+          Mesa de sinuca e fliperama
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

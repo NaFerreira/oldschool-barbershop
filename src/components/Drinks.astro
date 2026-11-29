@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import menuLight from '../assets/images/drinks/cardapio (1).jpeg';
+import menuDark from '../assets/images/drinks/cardapio (5).jpeg';
+import fridge from '../assets/images/frigobar.jpeg';
+import { beerGroups, drinks, houseBeer, whatsappDrinksUrl } from '../data/site';
+
+const menus = [
+  {
+    image: menuLight,
+    alt: 'Cardápio de drinks da OldSchool Barbershop na versão clara, com os três drinks da casa e seus preços',
+    label: 'Cardápio · versão clara',
+  },
+  {
+    image: menuDark,
+    alt: 'Cardápio de drinks da OldSchool Barbershop na versão escura, com os três drinks da casa e seus preços',
+    label: 'Cardápio · versão escura',
+  },
+];
+---
+
+<section id="drinks" class="relative overflow-hidden border-t border-white/10 bg-ink py-20 sm:py-28 lg:py-32">
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-7xl px-6">
+    <div class="border border-white/10 bg-ink-soft p-5 sm:p-8 lg:p-10">
+      <div class="max-w-3xl">
+        <p class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.35em] text-signal">
+          <span class="h-px w-8 bg-signal" aria-hidden="true"></span>
+          Drinks da casa
+        </p>
+
+        <h2 class="display mt-5 text-5xl sm:text-6xl lg:text-7xl">
+          Sabores fortes.<br /><span class="text-signal">Momentos únicos.</span>
+        </h2>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-paper/60 sm:text-lg">
+          Três receitas exclusivas da OldSchool, feitas para acompanhar o corte, a sinuca e a
+          conversa que não tem hora para acabar.
+        </p>
+
+        <p
+          class="mt-6 max-w-xl border-l-2 border-signal pl-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-paper/40"
+        >
+          Beba com moderação · Venda proibida para menores de 18 anos
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2">
+        {
+          menus.map((menu) => (
+            <figure class="flex flex-col">
+              <button
+                type="button"
+                data-lightbox
+                aria-haspopup="dialog"
+                aria-label={`Ampliar o cardápio de drinks: ${menu.label}`}
+                class="group relative block w-full cursor-zoom-in border border-white/10 bg-ink"
+              >
+                <Image src={menu.image} alt={menu.alt} width={1000} quality={85} class="w-full" />
+                <span class="block border-t border-white/10 px-3 py-2 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-paper/70 transition-colors group-hover:text-signal">
+                  Ampliar cardápio ↗
+                </span>
+              </button>
+              <figcaption class="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-paper/35">
+                {menu.label}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 grid gap-3 sm:mt-12 sm:gap-4 md:grid-cols-3">
+        {
+          drinks.map((drink, index) => (
+            <article class="group flex flex-col border border-white/10 bg-ink p-6 transition-colors hover:border-signal/60 sm:p-7">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-[10px] tracking-[0.25em] text-signal">
+                  {String(index + 1).padStart(2, '0')} / 03
+                </span>
+                <span class="h-px w-10 bg-white/10" aria-hidden="true" />
+              </div>
+
+              <h3 class="display mt-6 text-3xl leading-none">{drink.name}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-paper/60">{drink.tagline}</p>
+
+              <div class="mt-6 border-t border-white/10 pt-5">
+                <p class="font-mono text-[9px] uppercase tracking-[0.25em] text-paper/35">Leva</p>
+                <ul class="mt-3 space-y-1.5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.15em] text-paper/55">
+                  {drink.ingredients.map((ingredient) => (
+                    <li>{ingredient}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <p class="display mt-auto pt-6 text-4xl text-signal">{drink.price}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div
+        class="mt-12 grid gap-10 border-t border-white/10 pt-10 sm:mt-14 sm:pt-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16"
+      >
+        <figure class="relative mx-auto w-full max-w-sm lg:max-w-none">
+          <div
+            class="absolute inset-0 -translate-x-3 translate-y-3 border border-signal/30"
+            aria-hidden="true"
+          ></div>
+          <button
+            type="button"
+            data-lightbox
+            aria-haspopup="dialog"
+            aria-label="Ampliar a foto da cervejeira da OldSchool Barbershop"
+            class="group relative block w-full cursor-zoom-in"
+          >
+            <Image
+              src={fridge}
+              alt="Cervejeira da OldSchool Barbershop abastecida com cervejas de diversas marcas"
+              width={800}
+              quality={80}
+              class="aspect-[3/4] w-full border border-white/10 object-cover"
+            />
+          </button>
+          <figcaption
+            class="mt-4 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-paper/35"
+          >
+            Cervejeira sempre abastecida
+          </figcaption>
+        </figure>
+
+        <div>
+          <h3 class="display text-4xl sm:text-5xl">
+            Cerveja<br /><span class="text-signal">gelada.</span>
+          </h3>
+          <p class="mt-4 max-w-lg text-sm leading-relaxed text-paper/60 sm:text-base">
+            Diversas marcas na cervejeira, do clássico ao artesanal. É só escolher e abrir.
+          </p>
+
+          <div class="mt-8 grid gap-6 sm:grid-cols-2">
+            {
+              beerGroups.map((group) => (
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-signal">
+                    {group.name}
+                  </p>
+                  <ul class="mt-3 divide-y divide-white/10 border-y border-white/10">
+                    {group.items.map((item) => (
+                      <li class="flex items-baseline justify-between gap-4 py-3">
+                        <span class="text-sm text-paper/80">{item.name}</span>
+                        <span class="font-mono text-xs text-paper/45">{item.price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+
+          <div
+            class="mt-6 flex flex-col gap-1 border border-signal/40 bg-ink px-5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+          >
+            <div>
+              <p class="text-sm text-paper/85">{houseBeer.name}</p>
+              <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-paper/40">
+                {houseBeer.note}
+              </p>
+            </div>
+            <p class="display text-2xl text-signal">{houseBeer.price}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-white/10 pt-8">
+        <a
+          href={whatsappDrinksUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center gap-3 border border-signal bg-signal px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-transparent hover:text-signal"
+        >
+          Quero provar
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="h-4 w-4 transition-transform group-hover:translate-x-1"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/35">
+          Drinks exclusivos da casa
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

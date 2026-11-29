@@ -4,7 +4,7 @@ import {
   instagramHandle,
   instagramUrl,
   mapsUrl,
-  whatsappNumber,
+  whatsappDisplay,
   whatsappUrl,
 } from '../data/site';
 ---
@@ -24,9 +24,6 @@ import {
       <h2 class="display mt-5 text-5xl sm:text-7xl lg:text-8xl">
         Bora marcar<br /><span class="text-signal">um horário?</span>
       </h2>
-      <p class="mt-6 max-w-xl text-base leading-relaxed text-paper/60 sm:text-lg">
-        Escolha o melhor jeito de falar com o Daniel.
-      </p>
     </div>
 
     <div class="mt-12 grid grid-cols-1 gap-3 sm:mt-16 sm:gap-4 md:grid-cols-3">
@@ -52,7 +49,7 @@ import {
           <span class="font-mono text-[10px] tracking-[0.25em] text-signal">01</span>
         </div>
         <h3 class="display mt-8 text-3xl">WhatsApp</h3>
-        <p class="mt-2 font-mono text-sm text-paper/70">(17) {whatsappNumber.slice(2)}</p>
+        <p class="mt-2 font-mono text-sm text-paper/70">{whatsappDisplay}</p>
         <p class="mt-4 text-sm leading-relaxed text-paper/50">
           Agende seu horário direto com o Daniel.
         </p>

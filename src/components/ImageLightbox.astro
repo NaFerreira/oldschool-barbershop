@@ -1,0 +1,77 @@
+---
+// Visualizador de imagens nativo: sem biblioteca, com Esc para fechar.
+// Qualquer elemento com o atributo data-lightbox vira gatilho.
+---
+
+<dialog
+  id="image-lightbox"
+  class="m-auto w-[min(92vw,36rem)] max-w-none overflow-hidden bg-ink p-0 text-paper backdrop:bg-ink/95"
+  aria-label="Imagem ampliada"
+>
+  <div class="flex max-h-[90vh] flex-col">
+    <div class="flex shrink-0 items-center justify-between gap-4 border-b border-white/10 px-3 py-2">
+      <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-paper/40">Imagem ampliada</p>
+      <form method="dialog">
+        <button
+          type="submit"
+          class="border border-white/20 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/80 transition-colors hover:border-signal hover:text-signal"
+        >
+          Fechar ✕
+        </button>
+      </form>
+    </div>
+    <div data-lightbox-scroll class="min-h-0 overflow-y-auto bg-ink">
+      <img id="image-lightbox-img" alt="" class="w-full" />
+    </div>
+    <p
+      data-lightbox-hint
+      hidden
+      class="shrink-0 border-t border-white/10 px-3 py-2 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-paper/40"
+    >
+      Role para ver o resto ↓
+    </p>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#image-lightbox');
+  const preview = document.querySelector<HTMLImageElement>('#image-lightbox-img');
+  const scroller = document.querySelector<HTMLElement>('[data-lightbox-scroll]');
+  const hint = document.querySelector<HTMLElement>('[data-lightbox-hint]');
+
+  if (dialog && preview) {
+    const updateHint = () => {
+      if (hint && scroller) {
+        hint.hidden = scroller.scrollHeight <= scroller.clientHeight + 2;
+      }
+    };
+
+    preview.addEventListener('load', updateHint);
+
+    // Trava o scroll da página enquanto a imagem ampliada está aberta.
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const image = trigger.querySelector('img');
+        if (!image) return;
+
+        const isLandscape = image.naturalWidth >= image.naturalHeight;
+        dialog.style.width = isLandscape ? 'min(92vw, 70rem)' : 'min(92vw, 36rem)';
+
+        preview.src = image.currentSrc || image.src;
+        preview.alt = image.alt;
+        document.documentElement.style.overflow = 'hidden';
+        dialog.showModal();
+
+        requestAnimationFrame(updateHint);
+      });
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

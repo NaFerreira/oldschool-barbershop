@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import outdoorTable from '../assets/images/externo/externo (1).jpeg';
+import outdoorWide from '../assets/images/externo/externo (2).jpeg';
+import outdoorCorner from '../assets/images/externo/externo (3).jpeg';
+import cigarWide from '../assets/images/drinks/cardapio (6).jpeg';
+import cigarTall from '../assets/images/drinks/cardapio (7).jpeg';
+
+const photos = [
+  {
+    image: outdoorTable,
+    alt: 'Mesa de madeira e cadeiras na área externa da OldSchool Barbershop',
+    label: 'Mesa na calçada',
+  },
+  {
+    image: outdoorWide,
+    alt: 'Área externa com mesas, plantas e a placa da OldSchool Barbershop',
+    label: 'Céu aberto',
+  },
+  {
+    image: outdoorCorner,
+    alt: 'Cantinho da área externa com mesa, cadeiras e plantas penduradas',
+    label: 'Papo sem pressa',
+  },
+];
+---
+
+<section id="externa" class="relative overflow-hidden border-t border-white/10 bg-ink py-20 sm:py-28 lg:py-32">
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-7xl px-6">
+    <div class="border border-white/10 bg-ink-soft p-5 sm:p-8 lg:p-10">
+      <div class="max-w-3xl">
+        <p class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.35em] text-signal">
+          <span class="h-px w-8 bg-signal" aria-hidden="true"></span>
+          Área externa
+        </p>
+
+        <h2 class="display mt-5 text-5xl sm:text-6xl lg:text-7xl">
+          Céu aberto,<br /><span class="text-signal">drink na mão.</span>
+        </h2>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-paper/60 sm:text-lg">
+          Mesas de madeira, plantas e o céu aberto. A área externa é onde o drink ganha tempo: dá
+          para beber com calma e fumar sem pressa.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-4">
+        {
+          photos.map((photo, index) => (
+            <figure class="relative">
+              <button
+                type="button"
+                data-lightbox
+                aria-haspopup="dialog"
+                aria-label={`Ampliar a foto: ${photo.label}`}
+                class="group block w-full cursor-zoom-in"
+              >
+                <Image
+                  src={photo.image}
+                  alt={photo.alt}
+                  width={700}
+                  quality={80}
+                  class="photo-monochrome aspect-[3/4] w-full border border-white/10 object-cover"
+                />
+              </button>
+              <figcaption class="absolute bottom-0 left-0 bg-ink/85 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-paper/70 backdrop-blur-sm">
+                <span class="text-signal">{String(index + 1).padStart(2, '0')}</span> · {photo.label}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 border-t border-white/10 pt-8 sm:mt-12 sm:pt-10">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-xl">
+            <p class="font-mono text-[10px] uppercase tracking-[0.3em] text-signal">
+              Charuto & companhia
+            </p>
+            <h3 class="display mt-4 text-4xl sm:text-5xl">A área é sua.</h3>
+            <p class="mt-4 text-base leading-relaxed text-paper/60">
+              Você pode trazer o seu charuto ou escolher um na casa. Cigarros comuns também são
+              bem-vindos — o espaço foi pensado para quem gosta de esticar a conversa ao ar livre.
+            </p>
+          </div>
+
+          <p
+            class="border-l-2 border-signal pl-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-paper/40"
+          >
+            Traga o seu ou escolha na casa<br />Cigarros comuns também
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-[1.5fr_1fr] sm:gap-4">
+          <figure class="relative self-start">
+            <div
+              class="absolute inset-0 translate-x-3 translate-y-3 border border-signal/30"
+              aria-hidden="true"
+            ></div>
+            <button
+              type="button"
+              data-lightbox
+              aria-haspopup="dialog"
+              aria-label="Ampliar o pôster vintage da OldSchool Barbershop com um homem fumando charuto"
+              class="group relative block w-full cursor-zoom-in"
+            >
+              <Image
+                src={cigarWide}
+                alt="Pôster vintage da OldSchool Barbershop com um homem fumando charuto"
+                width={1200}
+                quality={85}
+                class="aspect-[16/10] w-full border border-white/10 object-cover"
+              />
+            </button>
+          </figure>
+
+          <figure class="relative self-start">
+            <div
+              class="absolute inset-0 translate-x-3 translate-y-3 border border-signal/30"
+              aria-hidden="true"
+            ></div>
+            <button
+              type="button"
+              data-lightbox
+              aria-haspopup="dialog"
+              aria-label="Ampliar o pôster ilustrado da OldSchool Barbershop com um cliente de charuto e whisky"
+              class="group relative block w-full cursor-zoom-in"
+            >
+              <Image
+                src={cigarTall}
+                alt="Pôster ilustrado da OldSchool Barbershop com um cliente de charuto e whisky"
+                width={800}
+                quality={85}
+                class="aspect-[3/4] w-full border border-white/10 object-cover"
+              />
+            </button>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import heroBanner from '../assets/images/oldschool_hero_banner.jpeg';
-import { whatsappUrl } from '../data/site';
+import { whatsappDisplay, whatsappUrl } from '../data/site';
 ---
 
 <section
@@ -55,7 +55,7 @@ import { whatsappUrl } from '../data/site';
       </div>
 
       <p class="mt-10 font-mono text-[11px] uppercase tracking-[0.25em] text-paper/40">
-        By Daniel Freitas · (17) 98121-2180
+        By Daniel Freitas · {whatsappDisplay}
       </p>
     </div>
 

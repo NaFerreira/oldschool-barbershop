@@ -2,11 +2,15 @@
 import About from '../components/About.astro';
 import BeerFestival from '../components/BeerFestival.astro';
 import Contact from '../components/Contact.astro';
+import Drinks from '../components/Drinks.astro';
 import Experience from '../components/Experience.astro';
 import Footer from '../components/Footer.astro';
 import Gallery from '../components/Gallery.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import ImageLightbox from '../components/ImageLightbox.astro';
+import Outdoor from '../components/Outdoor.astro';
+import Pool from '../components/Pool.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -15,10 +19,14 @@ import Layout from '../layouts/Layout.astro';
   <main>
     <Hero />
     <About />
-    <Experience />
     <Gallery />
+    <Experience />
+    <Drinks />
+    <Pool />
+    <Outdoor />
     <BeerFestival />
     <Contact />
   </main>
   <Footer />
+  <ImageLightbox />
 </Layout>
